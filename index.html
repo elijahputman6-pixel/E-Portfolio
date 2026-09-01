@@ -9,15 +9,31 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
       rel="stylesheet"
     />
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script src="index.js"></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({
+          publicKey: "Ovm0HxzlUtWE4BnKx",
+        });
+      })();
+    </script>
   </head>
   <body>
-    <section id="landing-page">
+    <section id="landing-page" onmousemove="moveBackground(event)">
       <nav>
         <figure>
-          <img id="personal-logo" src="./assets/logo.png" alt="Personal Logo" />
+          <img
+            id="personal-logo"
+            src="./assets/EP-logo-transparent.png"
+            alt="Personal Logo"
+          />
         </figure>
         <ul class="nav__link--list">
-          <li class="nav__link">
+          <li class="nav__link" onclick="toggleModal()">
             <a
               href="#"
               class="nav__link--anchor link__hover-effect link__hover-effect--black"
@@ -26,23 +42,23 @@
           </li>
           <li class="nav__link">
             <a
-              href="#"
+              href="#projects"
               class="nav__link--anchor link__hover-effect link__hover-effect--black"
               >Projects</a
             >
           </li>
-          <li class="nav__link">
+          <li class="nav__link" onclick="toggleModal()">
             <a
               href="#"
               class="nav__link--anchor link__hover-effect link__hover-effect--black"
               >Contact</a
             >
           </li>
-          <li class="nav__link">
+          <li class="nav__link click" onclick="toggleContrast()">
             <a
               href="#"
               class="nav__link--anchor link__hover-effect link__hover-effect--black"
-              ><i class="fa-solid fa-circle-user"></i
+              ><i class="fa-solid fa-adjust"></i
             ></a>
           </li>
         </ul>
@@ -56,7 +72,8 @@
             creating innovative solutions and creating exceptional user
             experiences.
             <br />
-            Here's a little more <b class="purple">about me</b>.
+            Here's a little more
+            <b class="purple click" onclick="toggleModal()">about me</b>.
           </p>
           <div class="social__list">
             <a
@@ -86,10 +103,12 @@
           </div>
         </div>
       </header>
-      <button class="mail__btn click">
-        <i class="fa-solid fa-envelope"></i>
-      </button>
-      <a href="#projects" class="scroll">
+      <a href="#">
+        <button class="mail__btn click" onclick="toggleModal()">
+          <i class="fa-solid fa-envelope"></i>
+        </button>
+      </a>
+      <a href="#" class="scroll">
         <div class="scroll__icon click"></div>
       </a>
       <div class="modal">
@@ -101,7 +120,7 @@
           <p class="modal__para">
             I'm a 21 year old <b class="purple">software engineer</b> who wants
             to provide the users with the
-            <b class="purple">best experiences.</b>
+            <b class="purple">best experiences.</b>x
             <br />
             Currently, I work to resolve extremely difficult engineering
             problems that I can learn from the most
@@ -145,27 +164,23 @@
           </div>
         </div>
         <div class="modal__half modal__contact">
+          <i class="fas fa-times modal__exit click" onclick="toggleModal()"></i>
           <h3 class="modal__title modal__title--contact">Let's have a chat!</h3>
           <h3 class="modal__sub-title modal__sub-title--contact">
             I would love to hear back from you.
           </h3>
-          <form id="contact__form" action="">
+          <form id="contact__form" onsubmit="contact(event)">
             <div class="form__item">
               <label class="form__item--label">Name</label>
-              <input class="input" name="user_name" type="text" required />
+              <input class="input" name="user_name" type="text" />
             </div>
             <div class="form__item">
               <label class="form__item--label">Email</label>
-              <input class="input" name="user_email" type="text" required />
+              <input class="input" name="user_email" type="email" />
             </div>
             <div class="form__item">
               <label class="form__item--label">Message</label>
-              <textarea
-                class="input"
-                name="message"
-                type="text"
-                required
-              ></textarea>
+              <textarea class="input" name="message" type="text"></textarea>
             </div>
             <button id="contact__submit" class="form__submit">
               Send it my way
@@ -178,7 +193,52 @@
             Thanks for the message! Looking forward to speaking with you soon.
           </div>
         </div>
-        <i class="fas fa-times modal__exit click"></i>
+      </div>
+      <div class="background-shapes">
+        <img
+          src="./assets/background-shapes-assets/circle-ring.svg"
+          class="shape shape--0"
+        />
+        <img
+          src="./assets/background-shapes-assets/circle.svg"
+          class="shape shape--1"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/large-circle.svg"
+          class="shape shape--2"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/semi-circle.svg"
+          class="shape shape--3"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/small-circle.svg"
+          class="shape shape--4"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/squiggle.svg"
+          class="shape shape--5"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/triangle-outline.svg"
+          class="shape shape--6"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/triangle.svg"
+          class="shape shape--7"
+          alt=""
+        />
+        <img
+          src="./assets/background-shapes-assets/wave.svg"
+          class="shape shape--8"
+          alt=""
+        />
       </div>
     </section>
     <section class="projects">
@@ -298,12 +358,12 @@
             </a>
 
             <a
-              href="https://www.youtube.com/@YOUR-CHANNEL"
-              target="_blank"
+              href="#"
+              onclick="toggleModal()"
               rel="noopener noreferrer"
               class="footer__social--link link__hover-effect link__hover-effect--white"
             >
-              YouTube
+              Contact
             </a>
 
             <a
@@ -324,5 +384,3 @@
     </footer>
   </body>
 </html>
-
-9.52
